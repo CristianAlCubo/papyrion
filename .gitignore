@@ -1,0 +1,24 @@
+# Rust
+target/
+**/*.rs.bk
+
+# JavaScript / Node
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+coverage/
+
+# Logs & environment
+*.log
+.env
+.env.*
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Tauri generated
+apps/desktop/src-tauri/gen/
+apps/desktop/src-tauri/target/

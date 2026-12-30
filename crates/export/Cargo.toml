@@ -1,0 +1,30 @@
+[package]
+name = "papyrion-export"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+papyrion-core.workspace = true
+papyrion-markdown.workspace = true
+papyrion-storage.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+chrono.workspace = true
+tokio.workspace = true
+async-trait.workspace = true
+sha2.workspace = true
+hex.workspace = true
+tracing.workspace = true
+tempfile.workspace = true
+walkdir = "2"
+mime_guess = "2"
+base64 = "0.22"
+ammonia = "4"
+syntect = { version = "5", default-features = false, features = ["default-fancy"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+regex = "1"
+
+[dev-dependencies]
+tokio.workspace = true

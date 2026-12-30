@@ -1,0 +1,42 @@
+[package]
+name = "papyrion-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "papyrion_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "papyrion-server"
+path = "src/main.rs"
+
+[dependencies]
+papyrion-core.workspace = true
+papyrion-markdown.workspace = true
+papyrion-storage.workspace = true
+papyrion-api.workspace = true
+axum = "0.8"
+tokio.workspace = true
+tokio-util = { version = "0.7", features = ["io"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["trace", "cors", "limit"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+argon2 = "0.5"
+rand = "0.8"
+sha2.workspace = true
+hex.workspace = true
+dashmap = "6"
+mime_guess = "2"
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+chrono.workspace = true
+uuid.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow = "1"
+base64 = "0.22"
+
+[dev-dependencies]
+tempfile.workspace = true

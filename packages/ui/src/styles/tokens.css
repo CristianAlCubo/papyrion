@@ -1,0 +1,106 @@
+/* Papyrion — Ink & Copper semantic design tokens.
+ * This is the ONLY file in the repository allowed to contain literal color values.
+ * All components and feature styles must reference these semantic custom properties. */
+
+:root,
+[data-theme="dark"] {
+  /* Core surfaces */
+  --color-ink: #17191A;
+  --color-bg-app: #17191A;
+  --color-bg-surface: #1C2021;
+  --color-bg-elevated: #222628;
+  --color-bg-hover: #2B3032;
+  --color-bg-active: #303638;
+
+  /* Typography */
+  --color-text-primary: #E9E1D2;      /* Papyrus */
+  --color-text-secondary: #A6A49E;    /* Ash */
+  --color-text-muted: #7C7B76;
+  --color-text-on-accent: #17191A;
+
+  /* Brand & semantic accents */
+  --color-accent-copper: #B96D4B;     /* Primary brand accent (selective use) */
+  --color-accent-copper-hover: #CA7C59;
+  --color-accent-copper-subtle: rgba(185, 109, 75, 0.14);
+  --color-accent-slate: #718994;      /* Secondary contextual (links, saving, info) */
+  --color-accent-slate-subtle: rgba(113, 137, 148, 0.15);
+  --color-accent-sage: #77816B;       /* Secondary contextual (saved, synced, healthy) */
+  --color-accent-sage-subtle: rgba(119, 129, 107, 0.16);
+
+  /* Semantic status */
+  --color-danger: #C75D54;
+  --color-danger-subtle: rgba(199, 93, 84, 0.15);
+  --color-warning: #C9964D;
+  --color-warning-subtle: rgba(201, 150, 77, 0.15);
+
+  /* Borders & dividers */
+  --color-border: #343A3C;
+  --color-border-subtle: #272C2E;
+  --color-border-focus: #B96D4B;
+
+  /* Code blocks */
+  --color-code-bg: #141617;
+  --color-code-border: #2B3032;
+
+  /* Subtle elevation */
+  --shadow-popover: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-modal: 0 12px 36px rgba(0, 0, 0, 0.5);
+
+  /* Supporting semantic tokens derived from the palette above */
+  --color-scrim: rgba(8, 9, 10, 0.58);
+  --code-editorial-dark-bg: #141617;
+  --code-editorial-dark-fg: #E9E1D2;
+  --code-editorial-light-bg: #EAE4D8;
+  --code-editorial-light-fg: #1E2021;
+}
+
+[data-theme="light"] {
+  /* Core surfaces */
+  --color-ink: #1C1E1F;
+  --color-bg-app: #F5F1E8;            /* Warm rag paper */
+  --color-bg-surface: #EFEAE0;        /* Sidebar / chrome */
+  --color-bg-elevated: #FAF7F0;       /* Document canvas / modals (not pure white) */
+  --color-bg-hover: #E6E0D3;
+  --color-bg-active: #DDD6C7;
+
+  /* Typography */
+  --color-text-primary: #1E2021;
+  --color-text-secondary: #5B5954;
+  --color-text-muted: #84817A;
+  --color-text-on-accent: #FAF7F0;
+
+  /* Brand & semantic accents */
+  --color-accent-copper: #A55B3A;
+  --color-accent-copper-hover: #8F4D2F;
+  --color-accent-copper-subtle: rgba(165, 91, 58, 0.12);
+  --color-accent-slate: #4D6A77;
+  --color-accent-slate-subtle: rgba(77, 106, 119, 0.12);
+  --color-accent-sage: #556249;
+  --color-accent-sage-subtle: rgba(85, 98, 73, 0.12);
+
+  /* Semantic status */
+  --color-danger: #B0433A;
+  --color-danger-subtle: rgba(176, 67, 58, 0.12);
+  --color-warning: #A6752B;
+  --color-warning-subtle: rgba(166, 117, 43, 0.12);
+
+  /* Borders & dividers */
+  --color-border: #D4CDC0;
+  --color-border-subtle: #E2DCD0;
+  --color-border-focus: #A55B3A;
+
+  /* Code blocks */
+  --color-code-bg: #EAE4D8;
+  --color-code-border: #D4CDC0;
+
+  /* Subtle elevation */
+  --shadow-popover: 0 6px 18px rgba(28, 30, 31, 0.10);
+  --shadow-modal: 0 12px 32px rgba(28, 30, 31, 0.16);
+
+  /* Supporting semantic tokens derived from the palette above */
+  --color-scrim: rgba(28, 30, 31, 0.42);
+  --code-editorial-dark-bg: #141617;
+  --code-editorial-dark-fg: #E9E1D2;
+  --code-editorial-light-bg: #EAE4D8;
+  --code-editorial-light-fg: #1E2021;
+}

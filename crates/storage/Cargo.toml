@@ -1,0 +1,28 @@
+[package]
+name = "papyrion-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+papyrion-core.workspace = true
+papyrion-markdown.workspace = true
+tokio.workspace = true
+async-trait.workspace = true
+rusqlite = { version = "0.32", features = ["bundled"] }
+zstd = "0.13"
+sha2.workspace = true
+hex.workspace = true
+rand = "0.8"
+walkdir = "2"
+mime_guess = "2"
+directories = "5"
+chrono.workspace = true
+uuid.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
