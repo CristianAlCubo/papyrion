@@ -19,7 +19,7 @@ const DOC: DocumentPayload = {
   sizeBytes: 16,
 };
 
-describe('StatusBar note zoom controls', () => {
+describe('StatusBar interface zoom controls', () => {
   beforeEach(() => {
     usePreferencesStore.getState().reset();
     useWorkspaceStore.getState().reset();
@@ -34,24 +34,24 @@ describe('StatusBar note zoom controls', () => {
     resetTransport();
   });
 
-  it('adjusts, clamps and resets note zoom from the status bar', async () => {
+  it('adjusts, clamps and resets interface zoom from the status bar', async () => {
     const saveAppSettings = vi.fn(async (settings: AppSettings) => settings);
     setTransport(createMockTransport({ saveAppSettings }));
     useDocumentStore.setState({ activeDocument: DOC, projectId: 'p1', path: DOC.path });
 
     render(<StatusBar />);
-    expect(screen.getByTestId('note-zoom')).toHaveTextContent('100%');
+    expect(screen.getByTestId('ui-zoom')).toHaveTextContent('100%');
 
     fireEvent.click(screen.getByLabelText('Zoom in'));
-    await waitFor(() => expect(screen.getByTestId('note-zoom')).toHaveTextContent('110%'));
-    expect(usePreferencesStore.getState().settings.noteZoom).toBe(1.1);
+    await waitFor(() => expect(screen.getByTestId('ui-zoom')).toHaveTextContent('110%'));
+    expect(usePreferencesStore.getState().settings.uiZoom).toBe(1.1);
 
     fireEvent.click(screen.getByLabelText('Zoom out'));
     fireEvent.click(screen.getByLabelText('Zoom out'));
-    await waitFor(() => expect(screen.getByTestId('note-zoom')).toHaveTextContent('90%'));
+    await waitFor(() => expect(screen.getByTestId('ui-zoom')).toHaveTextContent('90%'));
 
     fireEvent.click(screen.getByLabelText('Reset zoom to 100%'));
-    await waitFor(() => expect(screen.getByTestId('note-zoom')).toHaveTextContent('100%'));
+    await waitFor(() => expect(screen.getByTestId('ui-zoom')).toHaveTextContent('100%'));
 
     // Reading preferences are untouched by zoom changes.
     expect(usePreferencesStore.getState().settings.reading.fontFamily).toBe('newsreader');

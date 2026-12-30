@@ -371,7 +371,6 @@ function currentWidgetContext(projectId: string | null, docPath: string | null):
     key: [
       projectId ?? '',
       docPath ?? '',
-      String(settings.noteZoom ?? 1),
       reading.fontFamily,
       reading.fontSizePx,
       reading.contentWidthPx,
@@ -386,7 +385,7 @@ function currentWidgetContext(projectId: string | null, docPath: string | null):
 function applyReadingStyle(scope: HTMLElement): void {
   const settings = usePreferencesStore.getState().settings;
   const reading = settings.reading;
-  const vars = readingPreferencesToCssVars(reading, settings.noteZoom ?? 1);
+  const vars = readingPreferencesToCssVars(reading);
   for (const [key, value] of Object.entries(vars)) {
     scope.style.setProperty(key, value);
   }

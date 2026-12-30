@@ -218,3 +218,4 @@ Code block theme (`editorial-dark`, `editorial-light`, `match-ui`) applies `data
 | Insert Math Block (`$$`) | `Cmd+Shift+M` | `Ctrl+Shift+M` |
 | Export Dialog | `Cmd+Shift+E` | `Ctrl+Shift+E` |
 | Reading Preferences | `Cmd+,` | `Ctrl+,` |
+| Interface Zoom In / Out / Reset (50–200%, native webview zoom) | `Cmd++` / `Cmd+-` / `Cmd+0` | `Ctrl++` / `Ctrl+-` / `Ctrl+0` |

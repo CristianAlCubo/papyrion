@@ -47,6 +47,11 @@ export function AppShell() {
   // Global keyboard shortcuts (editor-scoped formatting keys are handled by CM6).
   useEffect(() => {
     const registry = new ShortcutRegistry();
+    registry.register('newNote', () => {
+      if (!useWorkspaceStore.getState().activeProject) return;
+      setSidebarOpen(true);
+      useWorkspaceStore.getState().startDraft('note');
+    });
     registry.register('forceSave', () => {
       void useDocumentStore.getState().saveNow();
     });

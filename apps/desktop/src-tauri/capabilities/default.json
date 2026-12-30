@@ -1,11 +1,12 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Least-privilege capabilities for the Papyrion desktop shell: core window/event APIs plus native dialog open/save only. No unrestricted filesystem plugin access.",
+  "description": "Least-privilege capabilities for the Papyrion desktop shell: core window/event APIs, webview zoom, and native dialog open/save only. No unrestricted filesystem plugin access.",
   "windows": ["main"],
   "permissions": [
     "core:window:default",
     "core:event:default",
+    "core:webview:allow-set-webview-zoom",
     "dialog:allow-open",
     "dialog:allow-save"
   ]

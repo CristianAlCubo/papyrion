@@ -27,6 +27,7 @@ them in any other editor or keep them in Git.
 
 - **Edit, read or split.** CodeMirror 6 editor with live preview, and a reading mode with its own typography settings.
 - **Connected notes.** `[[Wikilinks]]` with autocomplete, backlinks, broken-link detection, and links that update when you rename or move a note.
+- **Quick project trees.** Create notes and folders in place from the explorer. You type a title, and the file gets a clean `snake_case` name.
 - **Math and code.** LaTeX through KaTeX and syntax highlighting through Shiki.
 - **Whiteboards.** Excalidraw boards, on their own or embedded in a note.
 - **Properties.** A visual YAML frontmatter editor that keeps the keys it doesn't know.
@@ -75,6 +76,7 @@ On macOS, use `Cmd` instead of `Ctrl`.
 | Create a named checkpoint | `Ctrl+Shift+S` |
 | Export | `Ctrl+Shift+E` |
 | Reading preferences | `Ctrl+,` |
+| Zoom the whole interface | `Ctrl++` / `Ctrl+-` / `Ctrl+0` |
 
 ## Sync server (optional)
 

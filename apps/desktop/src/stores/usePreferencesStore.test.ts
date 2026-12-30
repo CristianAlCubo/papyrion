@@ -75,23 +75,23 @@ describe('usePreferencesStore', () => {
     expect(saveAppSettings).toHaveBeenCalled();
   });
 
-  it('persists language and note zoom without mutating reading prefs or theme', async () => {
+  it('persists language and interface zoom without mutating reading prefs or theme', async () => {
     const saveAppSettings = vi.fn(async (settings: AppSettings) => settings);
     setTransport(createMockTransport({ saveAppSettings }));
 
     await usePreferencesStore.getState().setLanguage('es');
     expect(usePreferencesStore.getState().settings.language).toBe('es');
 
-    await usePreferencesStore.getState().setNoteZoom(1.5);
-    expect(usePreferencesStore.getState().settings.noteZoom).toBe(1.5);
+    await usePreferencesStore.getState().setUiZoom(1.5);
+    expect(usePreferencesStore.getState().settings.uiZoom).toBe(1.5);
     await usePreferencesStore.getState().zoomIn();
-    expect(usePreferencesStore.getState().settings.noteZoom).toBe(1.6);
-    await usePreferencesStore.getState().setNoteZoom(9);
-    expect(usePreferencesStore.getState().settings.noteZoom).toBe(2);
-    await usePreferencesStore.getState().setNoteZoom(0.01);
-    expect(usePreferencesStore.getState().settings.noteZoom).toBe(0.5);
+    expect(usePreferencesStore.getState().settings.uiZoom).toBe(1.6);
+    await usePreferencesStore.getState().setUiZoom(9);
+    expect(usePreferencesStore.getState().settings.uiZoom).toBe(2);
+    await usePreferencesStore.getState().setUiZoom(0.01);
+    expect(usePreferencesStore.getState().settings.uiZoom).toBe(0.5);
     await usePreferencesStore.getState().resetZoom();
-    expect(usePreferencesStore.getState().settings.noteZoom).toBe(1);
+    expect(usePreferencesStore.getState().settings.uiZoom).toBe(1);
 
     const state = usePreferencesStore.getState().settings;
     expect(state.theme).toBe('dark');

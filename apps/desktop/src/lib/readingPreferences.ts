@@ -10,16 +10,6 @@ export type ReadingCssVarMap = {
   '--reader-code-font-size': string;
 };
 
-export const NOTE_ZOOM_MIN = 0.5;
-export const NOTE_ZOOM_MAX = 2.0;
-export const NOTE_ZOOM_STEP = 0.1;
-
-export function clampNoteZoom(value: number): number {
-  if (!Number.isFinite(value)) return 1;
-  const clamped = Math.min(NOTE_ZOOM_MAX, Math.max(NOTE_ZOOM_MIN, value));
-  return Math.round(clamped * 100) / 100;
-}
-
 export function readingFontVar(family: ReadingFontFamily): string {
   switch (family) {
     case 'newsreader':
@@ -39,34 +29,26 @@ export function readingFontVar(family: ReadingFontFamily): string {
   }
 }
 
-export function readingPreferencesToCssVars(
-  reading: ReadingPreferences,
-  zoom = 1,
-): ReadingCssVarMap {
-  const scale = clampNoteZoom(zoom);
+export function readingPreferencesToCssVars(reading: ReadingPreferences): ReadingCssVarMap {
   return {
     '--reader-font-family': readingFontVar(reading.fontFamily),
-    '--reader-font-size': `${Math.round(reading.fontSizePx * scale * 100) / 100}px`,
-    '--reader-content-width': `${Math.round(reading.contentWidthPx * scale)}px`,
+    '--reader-font-size': `${reading.fontSizePx}px`,
+    '--reader-content-width': `${reading.contentWidthPx}px`,
     '--reader-line-height': String(reading.lineHeight),
     '--reader-paragraph-spacing': `${reading.paragraphSpacingEm}em`,
-    '--reader-code-font-size': `${Math.round(reading.codeFontSizePx * scale * 100) / 100}px`,
+    '--reader-code-font-size': `${reading.codeFontSizePx}px`,
   };
 }
 
-export function readingPreferencesToStyle(
-  reading: ReadingPreferences,
-  zoom = 1,
-): CSSProperties {
-  return readingPreferencesToCssVars(reading, zoom) as unknown as CSSProperties;
+export function readingPreferencesToStyle(reading: ReadingPreferences): CSSProperties {
+  return readingPreferencesToCssVars(reading) as unknown as CSSProperties;
 }
 
 export function applyReadingPreferencesToElement(
   element: HTMLElement,
   reading: ReadingPreferences,
-  zoom = 1,
 ): void {
-  const vars = readingPreferencesToCssVars(reading, zoom);
+  const vars = readingPreferencesToCssVars(reading);
   for (const [key, value] of Object.entries(vars)) {
     element.style.setProperty(key, value);
   }

@@ -8,6 +8,7 @@ pub mod error;
 pub mod export;
 pub mod git;
 pub mod links;
+pub mod naming;
 pub mod path;
 pub mod project;
 pub mod recovery;
@@ -26,6 +27,7 @@ pub use export::{
 };
 pub use git::DEFAULT_PROJECT_GITIGNORE;
 pub use links::{BacklinkEntry, BrokenLinkEntry, InternalLinkRef};
+pub use naming::note_file_stem;
 pub use path::RelPath;
 pub use project::{ProjectConfig, ProjectMode, ProjectSummary, VersionHistoryConfig};
 pub use recovery::{

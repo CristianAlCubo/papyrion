@@ -446,6 +446,36 @@ impl LocalStorageBackend {
         self.read_document(&rel)
     }
 
+    /// Creates a note in `folder` (`""` is the project root), naming the file
+    /// after its title and adding `_2`, `_3`… when that name is taken.
+    pub fn create_note(&self, folder: &str, title: &str) -> Result<DocumentPayload, DomainError> {
+        let title = title.trim();
+        if title.is_empty() {
+            return Err(DomainError::Validation(
+                "note title must not be empty".to_string(),
+            ));
+        }
+        let folder = folder.trim_end_matches('/');
+        let stem = papyrion_core::note_file_stem(title);
+        let mut suffix = 1u32;
+        loop {
+            let name = if suffix == 1 {
+                format!("{stem}.md")
+            } else {
+                format!("{stem}_{suffix}.md")
+            };
+            let path = if folder.is_empty() {
+                name
+            } else {
+                format!("{folder}/{name}")
+            };
+            match self.create_document(&path, Some(title)) {
+                Err(DomainError::AlreadyExists(_)) => suffix += 1,
+                other => return other,
+            }
+        }
+    }
+
     pub fn create_board(&self, path: &str) -> Result<CreatedBoard, DomainError> {
         let mut rel = self.validate_public_path(path)?;
         if rel.extension().is_none() {

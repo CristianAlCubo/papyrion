@@ -62,6 +62,16 @@ pub fn create_document(
 }
 
 #[tauri::command]
+pub fn create_note(
+    state: State<'_, DesktopState>,
+    project_id: String,
+    folder: String,
+    title: String,
+) -> Result<DocumentPayload, ApiError> {
+    to_ipc(state.create_note(&project_id, &folder, &title))
+}
+
+#[tauri::command]
 pub fn create_board(
     state: State<'_, DesktopState>,
     project_id: String,

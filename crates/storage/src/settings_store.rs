@@ -66,7 +66,7 @@ fn sanitize_settings(mut settings: AppSettings) -> AppSettings {
     settings.autosave_debounce_ms = settings.autosave_debounce_ms.clamp(200, 10_000);
     settings.sidebar_width_px = settings.sidebar_width_px.clamp(160, 600);
     settings.inspector_width_px = settings.inspector_width_px.clamp(200, 600);
-    settings.note_zoom = settings.note_zoom.clamp(0.5, 2.0);
+    settings.ui_zoom = settings.ui_zoom.clamp(0.5, 2.0);
     settings.reading.font_size_px = settings.reading.font_size_px.clamp(14, 24);
     settings.reading.content_width_px = settings.reading.content_width_px.clamp(560, 1100);
     settings.reading.line_height = settings.reading.line_height.clamp(1.3, 2.1);

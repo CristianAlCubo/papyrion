@@ -146,7 +146,7 @@ fn default_sidebar_width_px() -> u32 {
 fn default_inspector_width_px() -> u32 {
     290
 }
-fn default_note_zoom() -> f32 {
+fn default_ui_zoom() -> f32 {
     1.0
 }
 
@@ -157,9 +157,9 @@ pub struct AppSettings {
     pub language: Language,
     #[serde(default)]
     pub theme: ThemeMode,
-    /// Note content zoom factor (0.5 = 50%, 1.0 = 100%, 2.0 = 200%).
-    #[serde(default = "default_note_zoom")]
-    pub note_zoom: f32,
+    /// Whole-interface zoom factor (0.5 = 50%, 1.0 = 100%, 2.0 = 200%).
+    #[serde(default = "default_ui_zoom", alias = "noteZoom")]
+    pub ui_zoom: f32,
     #[serde(default)]
     pub reading: ReadingPreferences,
     #[serde(default = "default_autosave_debounce_ms")]
@@ -179,7 +179,7 @@ impl Default for AppSettings {
         Self {
             language: Language::En,
             theme: ThemeMode::Dark,
-            note_zoom: 1.0,
+            ui_zoom: 1.0,
             reading: ReadingPreferences::default(),
             autosave_debounce_ms: 1000,
             last_active_project_id: None,

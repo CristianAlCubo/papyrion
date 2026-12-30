@@ -11,3 +11,4 @@ thiserror.workspace = true
 chrono.workspace = true
 uuid.workspace = true
 indexmap.workspace = true
+unicode-normalization.workspace = true

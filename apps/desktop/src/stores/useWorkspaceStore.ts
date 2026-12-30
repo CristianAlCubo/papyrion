@@ -43,12 +43,23 @@ function parentFolder(path: string): string {
   return idx === -1 ? '' : path.slice(0, idx);
 }
 
+export type CreateEntryKind = 'note' | 'board' | 'folder';
+
+/** Entry being named inline in the explorer; `folder` is `''` at the root. */
+export interface CreateDraft {
+  kind: CreateEntryKind;
+  folder: string;
+}
+
 export interface WorkspaceState {
   projects: ProjectSummary[];
   activeProject: ProjectSummary | null;
   tree: FileNode[];
   expandedFolders: Record<string, boolean>;
   selectedPath: string | null;
+  /** Folder where new entries go; follows the last clicked entry. */
+  activeFolder: string;
+  draft: CreateDraft | null;
   loading: boolean;
   treeLoading: boolean;
   error: string | null;
@@ -61,7 +72,12 @@ export interface WorkspaceState {
   refreshTree: () => Promise<void>;
   createFolder: (path: string) => Promise<FileNode | null>;
   createDocument: (path: string, title?: string) => Promise<DocumentPayload | null>;
+  createNote: (folder: string, title: string) => Promise<DocumentPayload | null>;
   createBoard: (path: string) => Promise<CreatedBoard | null>;
+  setActiveFolder: (path: string) => void;
+  startDraft: (kind: CreateEntryKind, folder?: string) => void;
+  cancelDraft: (draft: CreateDraft) => void;
+  submitDraft: (draft: CreateDraft, name: string) => Promise<boolean>;
   renameOrMove: (
     fromPath: string,
     toPath: string,
@@ -83,6 +99,8 @@ const initialState = {
   tree: [] as FileNode[],
   expandedFolders: {} as Record<string, boolean>,
   selectedPath: null as string | null,
+  activeFolder: '',
+  draft: null as CreateDraft | null,
   loading: false,
   treeLoading: false,
   error: null as string | null,
@@ -108,6 +126,8 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
       activeProject: project,
       tree: [],
       selectedPath: null,
+      activeFolder: '',
+      draft: null,
       expandedFolders: {},
       treeLoading: true,
       error: null,
@@ -163,6 +183,8 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
           activeProject: null,
           tree: [],
           selectedPath: null,
+          activeFolder: '',
+          draft: null,
           expandedFolders: {},
         });
       } else {
@@ -210,15 +232,25 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
     set({ error: null });
     try {
       const payload = await getTransport().createDocument(project.id, path, title);
-      const expanded = { ...get().expandedFolders };
-      let parent = parentFolder(payload.path);
-      while (parent) {
-        expanded[parent] = true;
-        parent = parentFolder(parent);
-      }
-      set({ expandedFolders: expanded });
+      get().expandParents(payload.path);
       await get().refreshTree();
-      set({ selectedPath: payload.path });
+      get().selectPath(payload.path);
+      return payload;
+    } catch (error) {
+      set({ error: errorMessage(error) });
+      return null;
+    }
+  },
+
+  createNote: async (folder, title) => {
+    const project = get().activeProject;
+    if (!project) return null;
+    set({ error: null });
+    try {
+      const payload = await getTransport().createNote(project.id, folder, title);
+      get().expandParents(payload.path);
+      await get().refreshTree();
+      get().selectPath(payload.path);
       return payload;
     } catch (error) {
       set({ error: errorMessage(error) });
@@ -232,15 +264,9 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
     set({ error: null });
     try {
       const board = await getTransport().createBoard(project.id, path);
-      const expanded = { ...get().expandedFolders };
-      let parent = parentFolder(board.path);
-      while (parent) {
-        expanded[parent] = true;
-        parent = parentFolder(parent);
-      }
-      set({ expandedFolders: expanded });
+      get().expandParents(board.path);
       await get().refreshTree();
-      set({ selectedPath: board.path });
+      get().selectPath(board.path);
       return board;
     } catch (error) {
       set({ error: errorMessage(error) });
@@ -263,6 +289,10 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
       const selected = get().selectedPath;
       if (selected === fromPath || selected?.startsWith(`${fromPath}/`)) {
         set({ selectedPath: toPath + selected.slice(fromPath.length) });
+      }
+      const folder = get().activeFolder;
+      if (folder === fromPath || folder.startsWith(`${fromPath}/`)) {
+        set({ activeFolder: toPath + folder.slice(fromPath.length) });
       }
       // Re-map expanded folder state for moved folders.
       const expanded = { ...get().expandedFolders };
@@ -291,6 +321,10 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
       const selected = get().selectedPath;
       if (selected === path || selected?.startsWith(`${path}/`)) {
         set({ selectedPath: null });
+      }
+      const folder = get().activeFolder;
+      if (folder === path || folder.startsWith(`${path}/`)) {
+        set({ activeFolder: parentFolder(path) });
       }
       return true;
     } catch (error) {
@@ -326,7 +360,48 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
   },
 
   selectPath: (path) => {
-    set({ selectedPath: path });
+    set(path ? { selectedPath: path, activeFolder: parentFolder(path) } : { selectedPath: path });
+  },
+
+  setActiveFolder: (path) => set({ activeFolder: path }),
+
+  startDraft: (kind, folder) => {
+    if (!get().activeProject) return;
+    const target = folder ?? get().activeFolder;
+    if (target) {
+      get().expandParents(target);
+      get().expandFolder(target);
+    }
+    set({ draft: { kind, folder: target }, activeFolder: target, error: null });
+  },
+
+  // A newer draft may have replaced this one while it was being submitted.
+  cancelDraft: (draft) => {
+    if (get().draft === draft) set({ draft: null });
+  },
+
+  submitDraft: async (draft, name) => {
+    const trimmed = name.trim().replace(/^\/+|\/+$/g, '');
+    if (!trimmed) return false;
+    const path = draft.folder ? `${draft.folder}/${trimmed}` : trimmed;
+    let created: unknown;
+    if (draft.kind === 'note') {
+      created = await get().createNote(draft.folder, name.trim());
+    } else if (draft.kind === 'board') {
+      created = await get().createBoard(
+        path.toLowerCase().endsWith('.excalidraw') ? path : `${path}.excalidraw`,
+      );
+    } else {
+      const folder = await get().createFolder(path);
+      if (folder) {
+        get().expandParents(folder.path);
+        set({ activeFolder: folder.path });
+      }
+      created = folder;
+    }
+    if (created === null) return false;
+    get().cancelDraft(draft);
+    return true;
   },
 
   clearError: () => set({ error: null }),

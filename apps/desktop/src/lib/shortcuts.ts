@@ -135,20 +135,22 @@ export const SHORTCUT_DEFINITIONS: ShortcutDefinition[] = [
   },
   {
     action: 'zoomIn',
-    label: 'Zoom In Note',
+    label: 'Zoom In',
     bindings: [
       { combo: primary('='), platform: 'all', scope: 'global' },
+      // `+` is unshifted on Spanish and other layouts, and on the numpad.
+      { combo: primary('+'), platform: 'all', scope: 'global' },
       { combo: primary('+', { shift: true }), platform: 'all', scope: 'global' },
     ],
   },
   {
     action: 'zoomOut',
-    label: 'Zoom Out Note',
+    label: 'Zoom Out',
     bindings: [{ combo: primary('-'), platform: 'all', scope: 'global' }],
   },
   {
     action: 'zoomReset',
-    label: 'Reset Note Zoom',
+    label: 'Reset Zoom',
     bindings: [{ combo: primary('0'), platform: 'all', scope: 'global' }],
   },
 ];
@@ -255,7 +257,7 @@ export class ShortcutRegistry {
     if (scope === 'editor' && !inEditor) return false;
     if (scope === 'outside-editor' && inEditor) return false;
     // Global shortcuts should not fire while typing into plain form inputs,
-    // except the standard save action.
+    // except save, search and interface zoom.
     const inInput =
       target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.tagName === 'SELECT';
     if (
@@ -263,7 +265,10 @@ export class ShortcutRegistry {
       action !== 'forceSave' &&
       action !== 'quickSearch' &&
       action !== 'fullSearch' &&
-      action !== 'createCheckpoint'
+      action !== 'createCheckpoint' &&
+      action !== 'zoomIn' &&
+      action !== 'zoomOut' &&
+      action !== 'zoomReset'
     ) {
       return false;
     }

@@ -55,7 +55,6 @@ export const MarkdownReader = forwardRef<HTMLDivElement, MarkdownReaderProps>(
     const projectId = useDocumentStore((s) => s.projectId);
     const docPath = useDocumentStore((s) => s.path);
     const metadata = useDocumentStore((s) => s.metadata);
-    const noteZoom = usePreferencesStore((s) => s.settings.noteZoom ?? 1);
     const tree = useWorkspaceStore((s) => s.tree);
     const hasMetadata = Boolean(
       metadata.title ||
@@ -143,8 +142,8 @@ export const MarkdownReader = forwardRef<HTMLDivElement, MarkdownReaderProps>(
     }, [html, tree, docPath]);
 
     const scopeStyle = useMemo(
-      () => readingPreferencesToStyle(reading, noteZoom),
-      [reading, noteZoom],
+      () => readingPreferencesToStyle(reading),
+      [reading],
     );
 
     const handleClick = useCallback(

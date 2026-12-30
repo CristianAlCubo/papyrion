@@ -1,12 +1,12 @@
 import { create } from 'zustand';
 import type { AppSettings, Language, ReadingPreferences, ThemeMode } from '@papyrion/shared';
 import { errorMessage, getTransport } from '../lib/transport';
-import { clampNoteZoom, NOTE_ZOOM_STEP } from '../lib/readingPreferences';
+import { applyUiZoom, clampUiZoom, UI_ZOOM_STEP } from '../lib/uiZoom';
 
 export const DEFAULT_SETTINGS: AppSettings = {
   language: 'en',
   theme: 'dark',
-  noteZoom: 1,
+  uiZoom: 1,
   reading: {
     fontFamily: 'newsreader',
     fontSizePx: 17,
@@ -36,7 +36,7 @@ export interface PreferencesState {
   setTheme: (theme: ThemeMode) => Promise<boolean>;
   toggleTheme: () => Promise<boolean>;
   setLanguage: (language: Language) => Promise<boolean>;
-  setNoteZoom: (zoom: number) => Promise<boolean>;
+  setUiZoom: (zoom: number) => Promise<boolean>;
   zoomIn: () => Promise<boolean>;
   zoomOut: () => Promise<boolean>;
   resetZoom: () => Promise<boolean>;
@@ -62,10 +62,11 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
         ...DEFAULT_SETTINGS,
         ...raw,
         language: raw.language === 'es' ? 'es' : 'en',
-        noteZoom: clampNoteZoom(raw.noteZoom ?? DEFAULT_SETTINGS.noteZoom),
+        uiZoom: clampUiZoom(raw.uiZoom ?? DEFAULT_SETTINGS.uiZoom),
         reading: { ...DEFAULT_SETTINGS.reading, ...raw.reading },
       };
       applyThemeToDocument(settings.theme);
+      applyUiZoom(settings.uiZoom);
       set({ settings, loaded: true, error: null });
     } catch (error) {
       applyThemeToDocument(get().settings.theme);
@@ -102,19 +103,20 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
     return get().saveSettings({ ...get().settings, language });
   },
 
-  setNoteZoom: async (zoom) => {
-    const noteZoom = clampNoteZoom(zoom);
-    if (noteZoom === get().settings.noteZoom) return true;
-    // Note zoom never touches reading preferences or theme.
-    set({ settings: { ...get().settings, noteZoom } });
-    return get().saveSettings({ ...get().settings, noteZoom });
+  setUiZoom: async (zoom) => {
+    const uiZoom = clampUiZoom(zoom);
+    if (uiZoom === get().settings.uiZoom) return true;
+    // Interface zoom never touches reading preferences or theme.
+    applyUiZoom(uiZoom);
+    set({ settings: { ...get().settings, uiZoom } });
+    return get().saveSettings({ ...get().settings, uiZoom });
   },
 
-  zoomIn: async () => get().setNoteZoom(get().settings.noteZoom + NOTE_ZOOM_STEP),
+  zoomIn: async () => get().setUiZoom(get().settings.uiZoom + UI_ZOOM_STEP),
 
-  zoomOut: async () => get().setNoteZoom(get().settings.noteZoom - NOTE_ZOOM_STEP),
+  zoomOut: async () => get().setUiZoom(get().settings.uiZoom - UI_ZOOM_STEP),
 
-  resetZoom: async () => get().setNoteZoom(1),
+  resetZoom: async () => get().setUiZoom(1),
 
   updateReading: async (patch) => {
     // Reading preference changes never mutate data-theme on <html>.

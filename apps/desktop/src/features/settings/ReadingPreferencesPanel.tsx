@@ -45,14 +45,13 @@ function SliderField({ id, label, min, max, step, value, display, onChange }: Sl
 export function ReadingPreferencesPanel({ open, onClose }: ReadingPreferencesPanelProps) {
   const { t } = useI18n();
   const reading = usePreferencesStore((s) => s.settings.reading);
-  const noteZoom = usePreferencesStore((s) => s.settings.noteZoom ?? 1);
   const updateReading = usePreferencesStore((s) => s.updateReading);
 
   const patch = (changes: Partial<ReadingPreferences>) => {
     void updateReading(changes);
   };
 
-  const previewStyle = readingPreferencesToStyle(reading, noteZoom);
+  const previewStyle = readingPreferencesToStyle(reading);
 
   return (
     <Modal

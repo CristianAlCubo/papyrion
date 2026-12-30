@@ -157,7 +157,7 @@ fn app_settings_roundtrip() {
     let value = serde_json::to_value(&settings).unwrap();
     assert_eq!(value["language"], "en");
     assert_eq!(value["theme"], "dark");
-    assert_eq!(value["noteZoom"], 1.0);
+    assert_eq!(value["uiZoom"], 1.0);
     assert_eq!(value["autosaveDebounceMs"], 1000);
     assert_eq!(value["sidebarWidthPx"], 250);
     assert_eq!(value["inspectorWidthPx"], 290);
@@ -280,4 +280,10 @@ fn search_and_sync_contracts_roundtrip() {
     let value = serde_json::to_value(&manifest).unwrap();
     assert_eq!(value["serverRev"], 3);
     assert_eq!(value["files"][0]["sizeBytes"], 10);
+}
+
+#[test]
+fn app_settings_read_zoom_saved_by_older_versions() {
+    let settings: papyrion_core::AppSettings = serde_json::from_str(r#"{"noteZoom":1.5}"#).unwrap();
+    assert_eq!(settings.ui_zoom, 1.5);
 }

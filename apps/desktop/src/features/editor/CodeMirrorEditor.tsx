@@ -251,7 +251,7 @@ const inkCopperTheme = EditorView.theme({
     height: '100%',
     backgroundColor: 'var(--color-bg-app)',
     color: 'var(--color-text-primary)',
-    fontSize: 'calc(16px * var(--note-zoom, 1))',
+    fontSize: '16px',
   },
   '&.cm-focused': {
     outline: 'none',
@@ -265,6 +265,8 @@ const inkCopperTheme = EditorView.theme({
   '.cm-content': {
     caretColor: 'var(--color-accent-copper)',
     padding: '0 2rem',
+    // Let wide widgets scroll inside themselves instead of widening every line.
+    minWidth: '0',
     maxWidth: '860px',
     margin: '0 auto',
   },
@@ -438,7 +440,6 @@ export const CodeMirrorEditor = forwardRef<CodeMirrorEditorHandle, CodeMirrorEdi
     const [mediaError, setMediaError] = useState<string | null>(null);
     const { t } = useI18n();
     const reading = usePreferencesStore((s) => s.settings.reading);
-    const noteZoom = usePreferencesStore((s) => s.settings.noteZoom ?? 1);
     const frontmatterParseError = useDocumentStore((s) => s.metadata.parseError ?? null);
 
     valueRef.current = value;
@@ -645,7 +646,7 @@ export const CodeMirrorEditor = forwardRef<CodeMirrorEditorHandle, CodeMirrorEdi
       const view = viewRef.current;
       if (!view) return;
       view.dispatch({ effects: refreshLivePreview.of(null) });
-    }, [reading, noteZoom, frontmatterParseError]);
+    }, [reading, frontmatterParseError]);
 
     // Native Tauri drag-and-drop delivers filesystem paths via an event.
     useEffect(() => {

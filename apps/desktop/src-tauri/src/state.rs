@@ -263,6 +263,15 @@ impl DesktopState {
         self.backend_for(project_id)?.create_document(path, title)
     }
 
+    pub fn create_note(
+        &self,
+        project_id: &str,
+        folder: &str,
+        title: &str,
+    ) -> Result<DocumentPayload, DomainError> {
+        self.backend_for(project_id)?.create_note(folder, title)
+    }
+
     pub fn create_board(&self, project_id: &str, path: &str) -> Result<CreatedBoard, DomainError> {
         self.backend_for(project_id)?.create_board(path)
     }

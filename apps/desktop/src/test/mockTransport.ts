@@ -16,6 +16,7 @@ export function createMockTransport(overrides: Partial<TransportClient> = {}): T
     listProjectTree: vi.fn(missing),
     createFolder: vi.fn(missing),
     createDocument: vi.fn(missing),
+    createNote: vi.fn(missing),
     createBoard: vi.fn(missing),
     renameOrMoveEntry: vi.fn(missing),
     deleteEntry: vi.fn(missing),

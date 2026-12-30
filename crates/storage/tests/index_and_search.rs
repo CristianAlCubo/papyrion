@@ -295,3 +295,23 @@ fn deleting_index_sqlite_rebuilds_identical_results() {
     assert_eq!(first_broken, second_broken);
     assert_eq!(reopened.rebuild_project_index().unwrap().indexed_docs, 20);
 }
+
+#[test]
+fn create_note_names_file_after_title_without_overwriting() {
+    let tmp = TempDir::new().unwrap();
+    let backend = LocalStorageBackend::create_project(tmp.path(), "Naming").unwrap();
+
+    let first = backend.create_note("Research", "¿Qué es Fourier?").unwrap();
+    assert_eq!(first.path, "Research/que_es_fourier.md");
+    assert_eq!(first.metadata.title.as_deref(), Some("¿Qué es Fourier?"));
+
+    let second = backend.create_note("Research", "Que es fourier").unwrap();
+    assert_eq!(second.path, "Research/que_es_fourier_2.md");
+    assert_eq!(
+        backend.create_note("", "Root note").unwrap().path,
+        "root_note.md"
+    );
+
+    assert!(backend.create_note("", "   ").is_err());
+    assert!(backend.create_note("../outside", "Escape").is_err());
+}

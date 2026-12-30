@@ -122,16 +122,23 @@
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
-.papyrion-sidebar__actions {
+.papyrion-explorer-bar {
   display: flex;
   align-items: center;
-  gap: 2px;
-  margin-top: 6px;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: 6px 8px 0 12px;
 }
 
-.papyrion-sidebar__actions .pyr-btn {
-  flex: 1;
-  padding: 0 4px;
+.papyrion-explorer-bar__title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.papyrion-explorer-bar__actions {
+  display: inline-flex;
+  gap: 2px;
 }
 
 .papyrion-sidebar__tree {
@@ -369,6 +376,25 @@
   color: var(--color-text-primary);
 }
 
+/* Folder that receives new entries. */
+.pyr-tree-row--target {
+  color: var(--color-text-primary);
+  box-shadow: inset 2px 0 0 var(--color-accent-copper);
+}
+
+.pyr-tree-row--draft:hover {
+  background-color: transparent;
+}
+
+.pyr-tree-row__input.pyr-input {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  margin-left: 4px;
+  padding: 0 6px;
+  font-size: 12px;
+}
+
 .pyr-tree-row--selected .pyr-tree-row__icon {
   color: var(--color-accent-copper);
 }
@@ -431,18 +457,17 @@
   white-space: nowrap;
 }
 
+/* Out of the layout until needed, so long names use the full row. */
 .pyr-tree-row__actions {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 1px;
-  opacity: 0;
-  transition: opacity var(--transition-fast);
 }
 
 .pyr-tree-row:hover .pyr-tree-row__actions,
 .pyr-tree-row--selected .pyr-tree-row__actions,
 .pyr-tree-row:focus-within .pyr-tree-row__actions {
-  opacity: 1;
+  display: inline-flex;
 }
 
 .pyr-tree-row__action {

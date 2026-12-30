@@ -88,6 +88,7 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
             commands::projects::list_project_tree,
             commands::projects::create_folder,
             commands::projects::create_document,
+            commands::projects::create_note,
             commands::projects::create_board,
             commands::projects::rename_or_move_entry,
             commands::projects::delete_entry,

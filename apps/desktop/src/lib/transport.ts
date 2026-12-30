@@ -62,6 +62,8 @@ export interface TransportClient {
   listProjectTree(projectId: string): Promise<FileNode[]>;
   createFolder(projectId: string, path: string): Promise<FileNode>;
   createDocument(projectId: string, path: string, title?: string): Promise<DocumentPayload>;
+  /** Creates a note in `folder` (`''` = root) with a file name derived from `title`. */
+  createNote(projectId: string, folder: string, title: string): Promise<DocumentPayload>;
   createBoard(projectId: string, path: string): Promise<CreatedBoard>;
   renameOrMoveEntry(
     projectId: string,
@@ -245,6 +247,10 @@ export class TauriTransportClient implements TransportClient {
 
   async createDocument(projectId: string, path: string, title?: string): Promise<DocumentPayload> {
     return invoke<DocumentPayload>('create_document', { projectId, path, title: title ?? null });
+  }
+
+  async createNote(projectId: string, folder: string, title: string): Promise<DocumentPayload> {
+    return invoke<DocumentPayload>('create_note', { projectId, folder, title });
   }
 
   async createBoard(projectId: string, path: string): Promise<CreatedBoard> {

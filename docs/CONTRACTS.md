@@ -313,6 +313,7 @@ Every command returns `Result<T, ApiError>`.
 | `list_project_tree` | `{ projectId: string }` | `FileNode[]` |
 | `create_folder` | `{ projectId: string, path: string }` | `FileNode` |
 | `create_document` | `{ projectId: string, path: string, title?: string }` | `DocumentPayload` |
+| `create_note` | `{ projectId: string, folder: string, title: string }` | `DocumentPayload` (file name derived from title in snake_case; `_2`, `_3`… on collision) |
 | `create_board` | `{ projectId: string, path: string }` | `{ path: string, content: string, sha256: string }` |
 | `rename_or_move_entry` | `{ projectId: string, fromPath: string, toPath: string, updateReferences: boolean }` | `{ updatedReferencingFiles: string[] }` |
 | `delete_entry` | `{ projectId: string, path: string }` | `void` |

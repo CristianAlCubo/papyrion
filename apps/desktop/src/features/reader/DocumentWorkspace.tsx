@@ -14,6 +14,7 @@ import { FormattingBar } from '../editor/FormattingBar';
 import { MarkdownReader } from './MarkdownReader';
 import { ExcalidrawView } from '../whiteboard/ExcalidrawView';
 import { navigateToTarget } from '../../lib/navigate';
+import { formatShortcut } from '../../lib/shortcuts';
 import { useI18n } from '../../i18n/useI18n';
 
 const MODES: Array<{ mode: ViewMode; labelKey: 'mode.edit' | 'mode.split' | 'mode.read'; icon: JSX.Element }> = [
@@ -183,7 +184,6 @@ export function DocumentWorkspace() {
   const setEditorSelection = useDocumentStore((s) => s.setEditorSelection);
   const editorSelection = useDocumentStore((s) => s.editorSelection);
   const reading = usePreferencesStore((s) => s.settings.reading);
-  const noteZoom = usePreferencesStore((s) => s.settings.noteZoom ?? 1);
 
   const editorRef = useRef<CodeMirrorEditorHandle | null>(null);
   const readerRef = useRef<HTMLDivElement | null>(null);
@@ -344,8 +344,8 @@ export function DocumentWorkspace() {
     content = (
       <EmptyState
         icon={<FileText size={28} strokeWidth={1.6} />}
-        title="No note open"
-        description="Select a note from the explorer or create a new one with the +Note button."
+        title={t('workspace.noNote')}
+        description={t('workspace.noNoteHint', { shortcut: formatShortcut('newNote') })}
       />
     );
   } else if (viewMode === 'edit') {
@@ -388,10 +388,7 @@ export function DocumentWorkspace() {
   }
 
   return (
-    <div
-      className="papyrion-doc"
-      style={{ '--note-zoom': String(noteZoom) } as CSSProperties}
-    >
+    <div className="papyrion-doc">
       {loadError ? (
         <Toast message={loadError} tone="error" onDismiss={clearLoadError} />
       ) : null}

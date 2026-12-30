@@ -248,8 +248,8 @@ export interface ReadingPreferences {
 export interface AppSettings {
   language: Language;
   theme: ThemeMode;
-  /** Note content zoom factor (0.5 = 50%, 1 = 100%, 2 = 200%). */
-  noteZoom: number;
+  /** Whole-interface zoom factor (0.5 = 50%, 1 = 100%, 2 = 200%). */
+  uiZoom: number;
   reading: ReadingPreferences;
   autosaveDebounceMs: number;
   lastActiveProjectId?: string;
